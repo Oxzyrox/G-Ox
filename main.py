@@ -1,9 +1,33 @@
+import random as rd
+
 # مصفوفة اللعبة
 matrix = [
     [1 , 2 , 3],
     [4 , 5 , 6],
     [7 , 8 , 9]
 ]
+
+# إختيارات اللعبة 
+def game_option():
+    print("--------  LIST OPTIONS  ---------")
+    print("1- Player vs Player")
+    print("2- Player vs Bot")
+    print("99- Exit")
+    print("---------------------------------")
+
+    option = int(input("Enter Your option :"))
+    return option
+
+# دالة بوت اللعبة
+def bot(matrix):
+    set_matrix = set()
+    set_number = {1 , 2 , 3 , 4 , 5 , 6 , 7 , 8 , 9}
+    for i in range(len(matrix)):
+        set_matrix.update(matrix[i])
+    bot_options = set_matrix & set_number
+    bot_options  = list(bot_options)
+    number = rd.randint(0 , len(bot_options)-1)
+    return bot_options[number]
 
 
 # عرض اللعبة
@@ -30,19 +54,14 @@ def check_rules(matrix , player):
 
 
 # الدالة المسؤولة عن اللعب 
-def game(matrix , count):
+def game(matrix , count , player):
     count+=1
-    player = int(input("Enter The number scope [1 to 9] and found:"))
     
-   
-    if check_rules(matrix , player) :
-        pass
-    else :
+    if not check_rules(matrix , player) :
         count-=1
         print("The number is not found")
-        return game(matrix , count) 
-
-
+        return game(matrix , count , player)
+         
     for i in range(len(matrix)):
         for j in range(len(matrix[i])):
             if matrix[i][j] == player :
@@ -83,10 +102,32 @@ def checkwin(matrix):
 # دالة التشغيل 
 def main():
     count = 0
-    while True :
-        show_matrix(matrix)
-        count = game(matrix , count)
-        if checkwin(matrix) :
+    option = game_option()
+    match option :
+        case 1 :
+            while True :        
+                show_matrix(matrix)
+                player = int(input("Enter The number scope [1 to 9] and found:"))
+                count = game(matrix , count , player)
+                if checkwin(matrix) :
+                    return
+        case 2 :
+            while True :
+                
+                player_bot = bot(matrix)
+                count = game(matrix , count , player_bot)
+                show_matrix(matrix)
+                if checkwin(matrix) :
+                    return
+                player = int(input("Enter The number scope [1 to 9] and found:"))
+                count = game(matrix , count , player)
+                if checkwin(matrix) :
+                    return
+
+                
+        case 99 :
+            print("Bye")
             return
+    
             
 main()
