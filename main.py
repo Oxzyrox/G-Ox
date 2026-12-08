@@ -18,16 +18,110 @@ def game_option():
     option = int(input("Enter Your option :"))
     return option
 
+
 # دالة بوت اللعبة
 def bot(matrix):
     set_matrix = set()
     set_number = {1 , 2 , 3 , 4 , 5 , 6 , 7 , 8 , 9}
+    set_zawiy = {1 , 3 , 7 , 9}
+    set_wasat = {5,}
+    
+    
     for i in range(len(matrix)):
         set_matrix.update(matrix[i])
-    bot_options = set_matrix & set_number
-    bot_options  = list(bot_options)
-    number = rd.randint(0 , len(bot_options)-1)
-    return bot_options[number]
+    
+    # طبقة التفكير صفر
+    bot_option_L0 = set_matrix & set_number
+    
+    for i in range(len(matrix)):
+           
+        set_row = set()
+        set_colum = set()
+        
+        for j in range(len(matrix)):
+            set_row.add(matrix[i][j])
+            set_colum.add(matrix[j][i])        
+
+        # فحص فوز
+        if len(set_row-set_number) == 1 and "O" in (set_row):
+            if len(set_row&set_number) == 1 :
+                filter_row = set_row & set_number
+                filter_row = list(filter_row)
+                return filter_row[0]
+            else :
+                # طبقة تفكير الأولى
+                bot_option_L1 = set_zawiy & bot_option_L0
+                bot_option_L1  = list(bot_option_L1)
+
+                # طبقة تفكير الثانية
+                bot_option_L2 = set_wasat & bot_option_L0
+                bot_option_L2  = list(bot_option_L2)
+                # شرط طبقة التفكير الأولى
+                if bot_option_L1 :
+                    number = rd.randint(0 , len(bot_option_L1)-1)
+                    return bot_option_L1[number]
+                # شرط طبقة التفكير الثانية
+                elif bot_option_L2 :
+                    return bot_option_L2[0] 
+                
+        
+
+        if len(set_colum-set_number) == 1 and "O" in (set_colum):
+            if len(set_colum&set_number) == 1 :
+                filter_colum = set_colum & set_number
+                filter_colum = list(filter_colum)
+                return filter_colum[0]
+            else :
+                # طبقة تفكير الأولى
+                bot_option_L1 = set_zawiy & bot_option_L0
+                bot_option_L1  = list(bot_option_L1)
+
+                # طبقة تفكير الثانية
+                bot_option_L2 = set_wasat & bot_option_L0
+                bot_option_L2  = list(bot_option_L2)
+                # شرط طبقة التفكير الأولى
+                if bot_option_L1 :
+                    number = rd.randint(0 , len(bot_option_L1)-1)
+                    return bot_option_L1[number]
+                # شرط طبقة التفكير الثانية
+                elif bot_option_L2 :
+                    return bot_option_L2[0]
+            
+            
+        
+        
+        # 
+        # فحص الخسارة
+        elif len(set_row-set_number) == 1 and "X" in (set_row):
+            if len(set_row&set_number) == 1 :
+                filter_row = set_row & set_number
+                filter_row = list(filter_row)
+                return filter_row[0]
+                
+        elif len(set_colum-set_number) == 1 and "X" in (set_colum):
+            if len(set_colum&set_number) == 1 :
+                filter_colum = set_colum & set_number
+                filter_colum = list(filter_colum)
+                return filter_colum[0]
+        # حالة عادية
+        else :
+            # طبقة تفكير الأولى
+            bot_option_L1 = set_zawiy & bot_option_L0
+            bot_option_L1  = list(bot_option_L1)
+
+            # طبقة تفكير الثانية
+            bot_option_L2 = set_wasat & bot_option_L0
+            bot_option_L2  = list(bot_option_L2)
+            # شرط طبقة التفكير الأولى
+            if bot_option_L1 :
+                number = rd.randint(0 , len(bot_option_L1)-1)
+                return bot_option_L1[number]
+            # شرط طبقة التفكير الثانية
+            elif bot_option_L2 :
+                return bot_option_L2[0] 
+    
+    
+
 
 
 # عرض اللعبة
