@@ -38,7 +38,7 @@ def game_option():
 
 
 # دالة بوت اللعبة
-def bot(matrix):
+def bot(matrix , alama , alama_x):
     set_matrix = set()
     set_number = {1 , 2 , 3 , 4 , 5 , 6 , 7 , 8 , 9}
     set_zawiy = {1 , 3 , 7 , 9}
@@ -51,42 +51,81 @@ def bot(matrix):
     # طبقة التفكير صفر
     bot_option_L0 = set_matrix & set_number
     
+    set_watar1 = set([matrix[0][0] , matrix[1][1] , matrix[2][2]])
+    set_watar2 = set([matrix[0][2] , matrix[1][1] , matrix[2][0]])
+    
     for i in range(len(matrix)):
            
         set_row = set()
         set_colum = set()
-        
+
+       
+
         for j in range(len(matrix)):
+            # فحص الأعمدة و السطور
             set_row.add(matrix[i][j])
-            set_colum.add(matrix[j][i])        
+            set_colum.add(matrix[j][i])
+
         
         
         # فحص فوز
-        if len(set_row-set_number) == 1 and "O" in (set_row) and len(set_row&set_number) == 1:
+        if len(set_row-set_number) == 1 and alama in (set_row) and len(set_row&set_number) == 1:
             filter_row = set_row & set_number
             filter_row = list(filter_row)
+            print(f"{GREEN} CHECK {RESET}")
             return filter_row[0]
 
-        if len(set_colum-set_number) == 1 and "O" in (set_colum) and len(set_colum&set_number) == 1 :
+        if len(set_colum-set_number) == 1 and alama in (set_colum) and len(set_colum&set_number) == 1 :
             filter_colum = set_colum & set_number
             filter_colum = list(filter_colum)
+            print(f"{GREEN} CHECK {RESET}")
             return filter_colum[0]
+        
+        if len(set_watar1-set_number) == 1 and alama in (set_watar1) and len(set_watar1&set_number) == 1 :
+            filter_watar1 = set_watar1 & set_number
+            filter_watar1 = list(filter_watar1)
+            print(f"{GREEN} CHECK {RESET}")
+            return filter_watar1[0]
+
+        if len(set_watar2-set_number) == 1 and alama in (set_watar2) and len(set_watar2&set_number) == 1 :
+            filter_watar2 = set_watar2 & set_number
+            filter_watar2 = list(filter_watar2)
+            print(f"{GREEN} CHECK {RESET}")
+            return filter_watar2[0]
+
+        
 
         
         # فحص الخسارة
-        elif len(set_row-set_number) == 1 and "X" in (set_row) and len(set_row&set_number) == 1:
+        elif len(set_row-set_number) == 1 and alama_x in (set_row) and len(set_row&set_number) == 1:
             filter_row = set_row & set_number
             filter_row = list(filter_row)
+            print(f"{RED} CHECK {RESET}")
             return filter_row[0]
                 
-        elif len(set_colum-set_number) == 1 and "X" in (set_colum) and len(set_colum&set_number) == 1 :
+        elif len(set_colum-set_number) == 1 and alama_x in (set_colum) and len(set_colum&set_number) == 1 :
             filter_colum = set_colum & set_number
             filter_colum = list(filter_colum)
+            print(f"{RED} CHECK {RESET}")
             return filter_colum[0]
-        
+
+        elif len(set_watar1-set_number) == 1 and alama_x in (set_watar1) and len(set_watar1&set_number) == 1 :
+            print(f"SET : {set_watar1} | Alama_x : {alama_x}")
+            filter_watar1 = set_watar1 & set_number
+            filter_watar1 = list(filter_watar1)
+            print(f"{RED} CHECK {RESET}")
+            return filter_watar1[0]
+
+        elif len(set_watar2-set_number) == 1 and alama_x in (set_watar2) and len(set_watar2&set_number) == 1 :
+            print(f"SET : {set_watar2} | Alama_x : {alama_x}")
+            filter_watar2 = set_watar2 & set_number
+            filter_watar2 = list(filter_watar2)
+            print(f"{RED} CHECK {RESET}")
+            return filter_watar2[0]        
     
     # حالة عادية
     else :
+        print(f"{CYAN} CHECK {RESET}")
         # طبقة تفكير الأولى
         bot_option_L1 = set_zawiy & bot_option_L0
         bot_option_L1  = list(bot_option_L1)
@@ -105,6 +144,7 @@ def bot(matrix):
         elif not bot_option_L1 and not bot_option_L2 :
             filter_final = set_matrix&set_number
             filter_final = list(filter_final)
+            print("CHECK")
             return filter_final[0]
             
 
@@ -219,7 +259,7 @@ def main():
         case 2 :
             while True :
                 
-                player_bot = bot(matrix)
+                player_bot = bot(matrix , "O" , "X")
                 count = game(matrix , count , player_bot)
                 show_matrix(matrix)
                 check = checkwin(matrix)
@@ -230,7 +270,20 @@ def main():
                 check = checkwin(matrix)
                 if check == 1 or check == 0 :
                     return
-
+        case 3 :
+            while True :
+                show_matrix(matrix)
+                player = int(input("Enter The number scope [1 to 9] and found : "))
+                count = game(matrix , count , player)
+                check = checkwin(matrix)
+                if check == 1 or check == 0 :
+                    return
+                
+                player_bot = bot(matrix , "X" , "O")
+                count = game(matrix , count , player_bot)
+                check = checkwin(matrix)
+                if check == 1 or check == 0 :
+                    return
                 
         case 99 :
             print("Bye")
