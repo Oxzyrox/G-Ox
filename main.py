@@ -1,5 +1,20 @@
 import random as rd
 
+# Text Colors
+RED = "\033[31m"
+GREEN = "\033[32m"
+YELLOW = "\033[33m"
+BLUE = "\033[34m"
+PURPLE = "\033[35m"
+CYAN = "\033[36m"
+WHITE = "\033[37m"
+
+# Styles
+BOLD = "\033[1m"
+UNDERLINE = "\033[4m"
+RESET = "\033[0m"
+
+
 # مصفوفة اللعبة
 matrix = [
     [1 , 2 , 3],
@@ -9,13 +24,16 @@ matrix = [
 
 # إختيارات اللعبة 
 def game_option():
+    print(CYAN)
     print("--------  LIST OPTIONS  ---------")
     print("1- Player vs Player")
-    print("2- Player vs Bot")
+    print("2- Bot vs Player")
+    print("3- Player vs Bot")
     print("99- Exit")
     print("---------------------------------")
 
-    option = int(input("Enter Your option :"))
+    option = int(input("Enter Your option : "))
+    print(RESET)
     return option
 
 
@@ -95,7 +113,12 @@ def show_matrix(matrix) :
     for i in range(len(matrix)):
         print("-----------------")
         for j in range(len(matrix[i])):
-            print( "|", matrix[i][j] , end=" | ")
+            if matrix[i][j] == "X" :
+                print( "|",RED + matrix[i][j]+ RESET , end=" | ")
+            elif matrix[i][j] == "O" :
+                print(  "|",YELLOW + matrix[i][j] + RESET, end=" | " )
+            else :
+               print( "|", matrix[i][j] , end=" | " ) 
         print()
         print("-----------------")
 
